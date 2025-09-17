@@ -25,22 +25,45 @@ print(json_data)
 pretty_json_data = json.dumps(json_data, indent=4, sort_keys=True)
 print(pretty_json_data)
 
+i = 1
+print("""
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 20px;">
+    <h2 style="font-family: Arial, sans-serif;">Trending Shows Today:</h2>
+    <h4 style="font-family: Arial, sans-serif;">Top 20 by Popularity and Same Top 20 Re-ranked by Ratings</h4>
+    <div style="display: flex; gap: 2rem;">
+        <table border='1' cellspacing='0' cellpadding='5' style="font-family: Arial, sans-serif; border-collapse: collapse;">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Popularity</th>
+                <th>Media Vote Count</th>
+            </tr>
+""")
+
+for show in json_data["results"]:
+    print(f"            <tr><td>{i}</td><td>{show['name']}</td><td>{show['popularity']}</td><td>{show['vote_count']}</td></tr>")
+    i += 1
+
+print("         </table>")
+
 daily_trending_tv_object = sorted(json_data["results"], key=lambda show: show['vote_average'], reverse=True)
 
 i = 1
 print("""
-<h2 style="font-family: Arial, sans-serif;">Top 20 Shows Today:</h2>
-<table border='1' cellspacing='0' cellpadding='5' style="font-family: Arial, sans-serif; border-collapse: collapse;">
-<tr>
-    <th>#</th>
-    <th>Name</th>
-    <th>Popularity</th>
-    <th>Vote Count</th>
-</tr>
+        <table border='1' cellspacing='0' cellpadding='5' style="font-family: Arial, sans-serif; border-collapse: collapse;">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Rating</th>
+            </tr>
 """)
 
 for show in daily_trending_tv_object:
-    print(f"<tr><td>{i}</td><td>{show['name']}</td><td>{show['popularity']}</td><td>{show['vote_count']}</td></tr>")
+    print(f"            <tr><td>{i}</td><td>{show['name']}</td><td>{show['vote_average']}</td></tr>")
     i += 1
 
-print("</table>")
+print("""
+        </table>
+    </div>
+</div>
+""")
